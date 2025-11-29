@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registering New Service Connections</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <aside class="sidebar">
+            <div class="sidebar-bg">
+                <ul class="menu">
+                    <li class="nav-item"><a href="index.html">Customer Management</a></li>
+                    <li class="nav-item active"><a href="new-service.html">New Service Connections</a></li>
+                    <li class="nav-item"><a href="tariff.html">Tariff Management</a></li>
+                    <li class="nav-item"><a href="complaint.html">Complaint Management</a></li>
+                    <li class="nav-item"><a href="reports.html">Reports</a></li>
+                </ul>
+                <div class="sidebar-illustration"></div>
+            </div>
+        </aside>
+        <main class="main-content">
+            <div class="profile-icon">
+                <img src="./Assets/admin.png" alt="Profile">
+            </div>
+            <h2>Registering New Service Connections</h2>
+            <div class="button-group">
+                <!-- register button moved into the form for proper submit handling -->
+            </div>
+            <div class="info-box1">
+                <form class="service-form" id="service-form" novalidate>
+                    <div class="form-row">
+                        <label for="utility-type">Select Utility Type:</label>
+                        <input type="text" id="utility-type" name="utility-type">
+                    </div>
+                    <div class="form-row">
+                        <label for="customer-id">Customer ID :</label>
+                        <input type="text" id="customer-id" name="customer-id">
+                    </div>
+                    <div class="form-row">
+                        <label for="meter-number">Meter Number:</label>
+                        <input type="text" id="meter-number" name="meter-number">
+                    </div>
+                    <div class="form-row">
+                        <label for="installation-date">Installation Date:</label>
+                        <input type="text" id="installation-date" name="installation-date">
+                    </div>
+                    <div class="form-row1">
+                        <div></div>
+                        <div class="actions">
+                            <center><button class="main-btn" type="submit">Register</button></center>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </main>
+    </div>
+    <script src="new-service.js"></script>
+</body>
+</html>

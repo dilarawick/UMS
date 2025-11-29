@@ -1,0 +1,93 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width,initial-scale=1" />
+	<title>Customer Dashboard</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<div class="app">
+		<aside class="sidebar">
+			<div class="logo-area"></div>
+			<nav class="menu">
+				<button class="menu-item active" data-target="bills">Bills</button>
+				<button class="menu-item" data-target="history">Payment History</button>
+				<button class="menu-item" data-target="complaints">Complaints</button>
+				<button class="menu-item" data-target="outstanding">Outstanding Balance</button>
+			</nav>
+		</aside>
+
+		<main class="main">
+			<header class="topbar">
+				<h1 id="page-title">Bills</h1>
+				<div class="profile">👤</div>
+			</header>
+
+			<section class="content">
+				<div id="bills" class="content-section">
+					<div class="card">
+						<button class="view-btn">VIEW</button>
+					</div>
+				</div>
+
+				<div id="history" class="content-section" hidden>
+					<div class="card">
+						<button class="view-btn">VIEW</button>
+					</div>
+				</div>
+
+				<div id="complaints" class="content-section" hidden>
+					<div class="card card-form">
+						<form class="complaint-form" onsubmit="event.preventDefault();alert('Submitted (demo)');">
+							<label>Complaint ID :</label>
+							<input type="text" />
+
+							<label>Customer ID:</label>
+							<input type="text" />
+
+							<label>Status:</label>
+							<input type="text" />
+
+							<label>Subject:</label>
+							<input type="text" />
+
+							<label>Message:</label>
+							<textarea rows="3"></textarea>
+
+							<div class="form-actions">
+								<button class="submit-btn" type="submit">SUBMIT</button>
+							</div>
+						</form>
+					</div>
+				</div>
+
+				<div id="outstanding" class="content-section" hidden>
+					<div class="card">
+						<button class="view-btn">VIEW</button>
+					</div>
+				</div>
+			</section>
+		</main>
+	</div>
+
+	<script>
+		// Simple view switching
+		const items = document.querySelectorAll('.menu-item');
+		const sections = document.querySelectorAll('.content-section');
+		const title = document.getElementById('page-title');
+
+		items.forEach(btn => {
+			btn.addEventListener('click', () => {
+				document.querySelector('.menu-item.active').classList.remove('active');
+				btn.classList.add('active');
+				const target = btn.getAttribute('data-target');
+				sections.forEach(s => s.hidden = s.id !== target);
+				title.textContent = btn.textContent;
+			});
+		});
+	</script>
+</body>
+</html>
+

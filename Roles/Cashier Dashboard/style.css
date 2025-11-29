@@ -1,0 +1,99 @@
+/* Cashier dashboard styles (sidebar + main area) */
+:root{ 
+    --sidebar-width:340px; 
+    --accent:#34586b; 
+    --muted:#bcbcbc }
+*{
+    box-sizing:border-box}
+
+body{
+    margin:0;font-family:'Segoe UI',Arial,sans-serif;
+    background:#e6e6e6;
+    color:#111}
+
+.container{display:flex;
+    min-height:100vh}
+
+/* Sidebar */
+.sidebar{width:var(--sidebar-width);
+    position:relative;
+    z-index:2}
+.sidebar-bg{height:100vh;
+    padding:48px 20px 20px;
+    background-image:url('./Assets/admin-cover.png');
+    background-size:cover;
+    background-position:center;
+    box-shadow:2px 0 12px rgba(0,0,0,0.06);
+    position:relative}
+
+.menu{list-style:none;
+    padding:36px 8px;margin:0;
+    display:flex;flex-direction:column;gap:18px}
+.menu li{font-size:18px;
+    color:#0f2a33}
+.menu li a{display:inline-block;
+    padding:14px 26px;
+    border-radius:30px;
+    background:transparent;color:inherit;text-decoration:none;transition:transform .18s ease, box-shadow .18s ease, background .18s ease, color .18s ease}
+.menu li a:hover,
+.menu li a:focus{
+    background: rgba(255,255,255,0.95);
+    box-shadow: 0 10px 18px rgba(0,0,0,0.12);
+    transform: translateX(6px);
+    color: #04292f;
+    outline: none;
+}
+
+.menu li a:focus-visible{
+    box-shadow: 0 10px 20px rgba(0,0,0,.18), 0 0 0 3px rgba(52,90,102,0.12);
+}
+.menu li a.active{background:#fff;box-shadow:0 6px 18px rgba(0,0,0,0.12);font-weight:600}
+.sidebar-illustration{position:absolute;left:0;bottom:0;width:100%;height:420px;background:url('https://img.icons8.com/color/480/renewable-energy.png') no-repeat center bottom;background-size:contain;pointer-events:none}
+
+/* Main */
+.main-content{flex:1;padding:48px 64px;background:#dcdcdc;position:relative;display:flex;flex-direction:column;align-items:flex-start}
+.profile-icon{position:absolute;right:40px;top:28px;width:64px;height:64px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(0,0,0,0.16)}
+.profile-icon img{width:40px;height:40px}
+.main-content h2{font-size:20px;margin:20px 0 12px 0;color:#111}
+.button-group{width:100%;display:flex;justify-content:center;margin:18px 0}
+.main-btn{background:var(--accent);color:#fff;padding:16px 46px;border-radius:28px;font-weight:800;letter-spacing:1px;border:none;box-shadow:0 8px 18px rgba(0,0,0,0.18);cursor:pointer;font-size:18px}
+.main-btn.center{display:inline-block}
+
+.main-btn1{background:var(--accent);color:#fff;padding:16px 20px;border-radius:28px;font-weight:400;letter-spacing:1px;border:none;box-shadow:0 8px 18px rgba(0,0,0,0.18);cursor:pointer;font-size:18px}
+.main-btn1.center{display:inline-block}
+
+
+.info-box{width:84%;min-height:360px;background:var(--muted);border-radius:26px;padding:32px;box-shadow:inset 0 4px 12px rgba(255,255,255,0.06),0 4px 12px rgba(0,0,0,0.06);display:block;margin-top:22px}
+.info-inner{max-width:900px;margin:0 auto}
+.service-form{width:100%;display:flex;flex-direction:column;gap:24px}
+.form-row{display:flex;align-items:center;gap:30px}
+.form-row label{flex:1;text-align:right;font-size:16px;color:#222}
+.form-row input{flex:2;padding:12px 14px;border-radius:8px;border:none;background:#e8e8e8;box-shadow:inset 0 1px 0 rgba(255,255,255,0.6);font-size:15px}
+
+.form-actions{display:flex;align-items:center;gap:24px;margin-top:12px}
+.main-btn1{background:var(--accent);color:#fff;padding:12px 28px;border-radius:18px;border:none;box-shadow:0 8px 16px rgba(0,0,0,0.18);font-weight:700}
+.outstanding{margin-left:24px;font-weight:700;color:#fff}
+
+/* centered variant for form-actions when we need the controls centered */
+.form-actions.centered{justify-content:center}
+.form-actions.centered .outstanding{margin-left:12px}
+
+/* nav-item compatibility */
+.nav-item a{display:block}
+.nav-item a:hover,
+.nav-item a:focus{
+    background: rgba(255,255,255,0.95);
+    box-shadow: 0 10px 18px rgba(0,0,0,0.12);
+    transform: translateX(6px);
+    color: #04292f;
+    outline: none;
+}
+
+.nav-item a:focus-visible{
+    box-shadow: 0 10px 20px rgba(0,0,0,.18), 0 0 0 3px rgba(52,90,102,0.12);
+}
+.nav-item a.active{background:#fff;box-shadow:0 8px 14px rgba(0,0,0,0.16);font-weight:600}
+
+/* Responsive tweaks */
+@media (max-width:1000px){.sidebar{width:300px}.info-box{width:92%}.main-content{padding:28px}}
+@media (max-width:760px){.container{flex-direction:column}.sidebar{width:100%}.sidebar-bg{height:auto;padding:16px}.menu{flex-direction:row;gap:10px;padding:12px;overflow:auto}.menu li{white-space:nowrap}.main-content{padding:20px}.form-row{flex-direction:column;align-items:stretch}.form-row label{text-align:left}.form-row input{width:100%;flex:none}.info-box{padding:20px;border-radius:18px}.profile-icon{right:16px;top:12px}.main-btn{padding:12px 28px}}

@@ -1,0 +1,269 @@
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #e0e0e0;
+}
+.container {
+    display: flex;
+    height: 100vh;
+}
+.sidebar {
+    width: 300px;
+    background: none;
+    position: relative;
+    z-index: 2;
+}
+.sidebar-bg {
+     width: var(--sidebar-width);
+    height: 100vh;
+    background-image: url('./Assets/admin-cover.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    position: fixed;
+    left: 0;
+    top: 0;
+    padding: 120px 20px 20px;
+    box-shadow: 6px 0 20px rgba(0, 0, 0, 0.3);
+    z-index: 10;
+}
+.menu {
+    list-style: none;
+    padding: 40px 0 0 0;
+    margin: 0;
+}
+.menu li {
+    padding: 16px 32px;
+    margin-bottom: 8px;
+    font-size: 20px;
+    color: #1a2a36;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: transform .18s ease, box-shadow .18s ease, background .18s ease, color .18s ease;
+}
+.menu li a {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+}
+.menu li.active {
+    background: #fff;
+    color: #222;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+    font-weight: 500;
+}
+.sidebar-illustration {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 320px;
+    background: url('https://img.icons8.com/color/480/renewable-energy.png') no-repeat center bottom;
+    background-size: contain;
+}
+.main-content {
+    flex: 1;
+    background: #d3d3d3;
+    padding: 40px 0 0 0;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.profile-icon {
+     position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 70px;
+    height: 70px;
+    border: none;
+    border-radius: 50%;
+    background-color: #fff;
+    cursor: pointer;
+    box-shadow: 2px 4px 8px rgba(0, 0, 0, 0.4);
+    padding: 0;
+    overflow: hidden;
+    transition: transform 0.2s ease;
+}
+
+.profile-icon:hover {
+    transform: scale(1.05);
+}
+
+
+.profile-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.main-content h2 {
+    margin-top: 32px;
+    font-size: 24px;
+    font-weight: 600;
+    color: #222;
+}
+.button-group {
+    display: flex;
+    gap: 32px;
+    margin: 32px 0 0 0;
+}
+.main-btn {
+    background: #34586b;
+    color: #fff;
+    font-size: 22px;
+    font-weight: 700;
+    border: none;
+    border-radius: 28px;
+    padding: 18px 48px;
+    box-shadow: 2px 4px 12px rgba(0,0,0,0.12);
+    cursor: pointer;
+    transition: background 0.2s, box-shadow 0.2s;
+}
+.main-btn:hover {
+    background: #2a4660;
+    box-shadow: 2px 8px 16px rgba(0,0,0,0.16);
+}
+
+
+.main-btn1 {
+    background: #34586b;
+    color: #fff;
+    font-size: 22px;
+    font-weight: 700;
+    border: none;
+    border-radius: 28px;
+    padding: 18px 48px;
+    box-shadow: 2px 4px 12px rgba(0,0,0,0.12);
+    cursor: pointer;
+    transition: background 0.2s, box-shadow 0.2s;
+}
+.main-btn1:hover {
+    background: #2a4660;
+    box-shadow: 2px 8px 16px rgba(0,0,0,0.16);
+}
+.info-box {
+    margin-top: 32px;
+    width: 80%;
+    height: 400px;
+    background: #bcbcbc;
+    border-radius: 32px;
+    box-shadow: 2px 4px 16px rgba(0,0,0,0.10);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.info-box1 {
+    margin-top: 32px;
+    width: 80%;
+    height: 600px;
+    background: #bcbcbc;
+    border-radius: 32px;
+    box-shadow: 2px 4px 16px rgba(0,0,0,0.10);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.service-form {
+    width: 80%;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+.form-row {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+
+}
+.form-row label {
+    flex: 1;
+    font-size: 20px;
+    color: #222;
+    text-align: right;
+}
+.form-row input {
+    flex: 2;
+    padding: 16px;
+    font-size: 20px;
+    border: none;
+    border-radius: 8px;
+    background: #e0e0e0;
+    box-shadow: 1px 2px 8px rgba(0,0,0,0.08);
+    outline: none;
+}
+
+.form-row1 {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+}
+
+
+.form-row1 label {
+    flex: 1;
+    font-size: 20px;
+    color: #222;
+    text-align: right;
+}
+.form-row1 input {
+    flex: 2;
+    padding: 10px;
+    font-size: 20px;
+    border: none;
+    border-radius: 8px;
+    background: #e0e0e0;
+    box-shadow: 1px 2px 8px rgba(0,0,0,0.08);
+    outline: none;
+}
+
+
+/* Added nav-item hover and active styles */
+/* Hover and focus for sidebar nav items */
+.nav-item:hover,
+.nav-item:focus{
+    background: rgba(255,255,255,0.95);
+    box-shadow: 0 10px 18px rgba(0,0,0,.12);
+    transform: translateX(6px);
+    color: #04292f;
+    outline: none;
+}
+
+.nav-item:focus-visible{
+    box-shadow: 0 10px 20px rgba(0,0,0,.18), 0 0 0 3px rgba(52,90,102,0.12);
+}
+
+.nav-item.active {
+    background-color: #fff;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+    font-weight: 500;
+}
+
+/* Center the first form row (Select Utility Type) */
+.service-form .form-row:first-of-type {
+    flex-direction: column;
+    align-items: center;
+}
+.service-form .form-row:first-of-type label {
+    text-align: center;
+    width: 100%;
+    margin-bottom: 8px;
+}
+.service-form .form-row:first-of-type select {
+    width: 60%;
+    flex: none;
+    padding: 12px 14px;
+    border-radius: 8px;
+}
+
+/* Center action buttons (main-btn1) */
+.form-actions {
+    display: flex;
+    justify-content: center;
+    gap: 28px;
+    margin-top: 12px;
+}
+
+.main-btn1 { display: inline-block; }

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Customer Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <aside class="sidebar">
+            <div class="sidebar-bg">
+                <ul class="menu">
+                    <li class="nav-item active"><a href="index.html">Customer Management</a></li>
+                    <li class="nav-item"><a href="new-service.html">New Service Connections</a></li>
+                    <li class="nav-item"><a href="tariff.html">Tariff Management</a></li>
+                    <li class="nav-item"><a href="complaint.html">Complaint Management</a></li>
+                    <li class="nav-item"><a href="reports.html">Reports</a></li>
+                </ul>
+                <div class="sidebar-illustration"></div>
+            </div>
+        </aside>
+        <main class="main-content">
+            <div class="profile-icon">
+                <img src="./Assets/admin.png" alt="Profile">
+            </div>
+            <h2>Customer Information Management</h2>
+            
+            <div class="button-group">
+                <button class="main-btn" onclick="showAddForm()">ADD</button>
+                <button class="main-btn" onclick="showUpdateForm()">UPDATE</button>
+                <button class="main-btn" onclick="showDeleteForm()">DELETE</button>
+                <button class="main-btn" onclick="showViewCustomers()">VIEW ALL</button>
+            </div>
+            
+            <!-- Alert Message -->
+            <div id="alertMessage" class="alert" style="display: none;"></div>
+            
+            <!-- Add Customer Form -->
+            <div id="addFormContainer" class="info-box1" style="display: none;">
+                <form class="service-form" onsubmit="addCustomer(event)">
+                    <h3 style="text-align: center; color: #222; margin: 0;">Add New Customer</h3>
+                    <div class="form-row">
+                        <label>Customer Name:</label>
+                        <input type="text" id="addName" required>
+                    </div>
+                    <div class="form-row">
+                        <label>Address:</label>
+                        <input type="text" id="addAddress" required>
+                    </div>
+                    <div class="form-row">
+                        <label>Phone Number:</label>
+                        <input type="tel" id="addPhone" required>
+                    </div>
+                    <div class="form-row">
+                        <label>Email:</label>
+                        <input type="email" id="addEmail" required>
+                    </div>
+                    <div class="form-row">
+                        <label>Meter Number:</label>
+                        <input type="text" id="addMeterNumber" required>
+                    </div>
+                    <div class="form-row">
+                        <label>Connection Type:</label>
+                        <input type="text" id="addConnectionType" placeholder="e.g., Residential, Commercial" required>
+                    </div>
+                    <div class="form-row1">
+                        <div class="actions">
+                            <button type="submit" class="main-btn">Add Customer</button>
+                            <button type="button" class="main-btn" onclick="hideAllForms()" style="background: #999; margin-left: 20px;">Cancel</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            
+            <!-- Update Customer Form -->
+            <div id="updateFormContainer" class="info-box1" style="display: none;">
+                <form class="service-form" onsubmit="updateCustomer(event)">
+                    <h3 style="text-align: center; color: #222; margin: 0;">Update Customer Information</h3>
+                    <div class="form-row">
+                        <label>Customer ID:</label>
+                        <input type="number" id="updateId" required onchange="loadCustomerData(this.value)">
+                    </div>
+                    <div class="form-row">
+                        <label>Customer Name:</label>
+                        <input type="text" id="updateName" required>
+                    </div>
+                    <div class="form-row">
+                        <label>Address:</label>
+                        <input type="text" id="updateAddress" required>
+                    </div>
+                    <div class="form-row">
+                        <label>Phone Number:</label>
+                        <input type="tel" id="updatePhone" required>
+                    </div>
+                    <div class="form-row">
+                        <label>Email:</label>
+                        <input type="email" id="updateEmail" required>
+                    </div>
+                    <div class="form-row">
+                        <label>Meter Number:</label>
+                        <input type="text" id="updateMeterNumber" required>
+                    </div>
+                    <div class="form-row">
+                        <label>Connection Type:</label>
+                        <input type="text" id="updateConnectionType" required>
+                    </div>
+                    <div class="form-row1">
+                        <div class="actions">
+                            <button type="submit" class="main-btn">Update Customer</button>
+                            <button type="button" class="main-btn" onclick="hideAllForms()" style="background: #999; margin-left: 20px;">Cancel</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            
+            <!-- Delete Customer Form -->
+            <div id="deleteFormContainer" class="info-box1" style="display: none;">
+                <form class="service-form" onsubmit="deleteCustomer(event)">
+                    <h3 style="text-align: center; color: #222; margin: 0;">Delete Customer</h3>
+                    <div class="form-row">
+                        <label>Customer ID:</label>
+                        <input type="number" id="deleteId" required onchange="loadCustomerDataForDelete(this.value)">
+                    </div>
+                    <div id="deleteCustomerInfo" style="display: none;">
+                        <div class="form-row">
+                            <label>Customer Name:</label>
+                            <input type="text" id="deleteNameDisplay" readonly style="background: #f0f0f0;">
+                        </div>
+                        <div class="form-row">
+                            <label>Email:</label>
+                            <input type="text" id="deleteEmailDisplay" readonly style="background: #f0f0f0;">
+                        </div>
+                        <p style="text-align: center; color: #c33; font-weight: 500; margin-top: 20px;">Are you sure you want to delete this customer?</p>
+                    </div>
+                    <div class="form-row1">
+                        <div class="actions">
+                            <button type="submit" class="main-btn" style="background: #c33;">Delete Customer</button>
+                            <button type="button" class="main-btn" onclick="hideAllForms()" style="background: #999; margin-left: 20px;">Cancel</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            
+            <!-- View Customers Table -->
+            <div id="viewContainer" class="info-box1" style="display: none; overflow: auto;">
+                <div style="width: 95%; padding: 20px;">
+                    <h3 style="text-align: center; color: #222; margin-bottom: 20px;">All Customers</h3>
+                    <div style="margin-bottom: 15px;">
+                        <input type="text" id="searchInput" placeholder="Search by name, email, or meter number..." 
+                               style="width: 100%; padding: 12px; border-radius: 8px; border: none; box-shadow: 1px 2px 8px rgba(0,0,0,0.08);" 
+                               onkeyup="searchCustomers()">
+                    </div>
+                    <div style="overflow-x: auto;">
+                        <table id="customersTable">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Name</th>
+                                    <th>Address</th>
+                                    <th>Phone</th>
+                                    <th>Email</th>
+                                    <th>Meter Number</th>
+                                    <th>Connection Type</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="customersTableBody">
+                                <!-- Dynamic content -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Default Welcome Box -->
+            <div id="welcomeBox" class="info-box1">
+                <div style="text-align: center; color: #555;">
+                    <h3>Welcome to Customer Management</h3>
+                    <p>Select an action above to manage customer information</p>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script src="customer-management.js"></script>
+</body>
+</html>

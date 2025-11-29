@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Generate Bills</title>
+	<link rel="stylesheet" href="style.css">
+	<style>
+	  /* small overrides for this page's panel to match mock */
+	  .info-box1{width:100%;min-height:420px;background:#bfbfbf;border-radius:26px;padding:22px;box-shadow:inset 0 4px 12px rgba(255,255,255,0.02),0 4px 12px rgba(0,0,0,0.06);display:block;margin-top:22px}
+	  .controls-row{display:flex;align-items:center;gap:18px;width:100%;margin-bottom:8px}
+	  .controls-row .label{flex:1;text-align:center;font-size:16px;color:#222}
+	  .controls-row .input-wrap{flex:1;display:flex;justify-content:flex-start}
+	  .utility-input{width:220px;height:36px;border-radius:6px;border:none;background:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,0.6)}
+	</style>
+</head>
+<body>
+	<div class="container">
+		<aside class="sidebar">
+			<div class="sidebar-bg">
+				<ul class="menu">
+					<li class="nav-item"><a href="index.html">Customer Information</a></li>
+					<li class="nav-item"><a href="track.html">Track Utility Meters</a></li>
+					<li class="nav-item"><a href="monthly.html">Monthly Meter Readings</a></li>
+					<li class="nav-item"><a class="active" href="generate.html">Generate Bills</a></li>
+					<li class="nav-item"><a href="payments.html">Payments &amp; Outstanding Balances</a></li>
+				</ul>
+				<div class="sidebar-illustration"></div>
+			</div>
+		</aside>
+
+		<main class="main-content">
+			<div class="profile-icon">
+				<img src="./Assets/Cashier.png" alt="Profile">
+			</div>
+
+			<h2>Bills</h2>
+
+			<div class="info-box">
+				<div class="info-inner">
+					<div class="controls-row">
+						<div class="label">Select Utility Type:</div>
+						<div class="input-wrap">
+							<select id="utility" class="utility-input" aria-label="Select utility">
+								<option value="">-- Select --</option>
+								<option value="electricity">Electricity</option>
+								<option value="gas">Water</option>
+							</select>
+						</div>
+						<div style="margin-left:12px"><button class="main-btn1" id="generate">Generate</button></div>
+					</div>
+
+					<div class="info-box1" id="resultPanel">
+						<div id="placeholder" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:#666">
+							Select a utility and click "Generate" to preview bills.
+						</div>
+					</div>
+				</div>
+			</div>
+		</main>
+	</div>
+
+	<script>
+		const generateBtn = document.getElementById('generate');
+		const panel = document.getElementById('resultPanel');
+		const placeholder = document.getElementById('placeholder');
+
+				generateBtn.addEventListener('click', () => {
+						const util = document.getElementById('utility').value;
+						if (!util) {
+								alert('Please select a utility type: Electricity or Gas.');
+								return;
+						}
+						placeholder.style.display = 'none';
+						panel.innerHTML = `
+							<h3 style="margin-top:0">${util.charAt(0).toUpperCase() + util.slice(1)} Bills Preview</h3>
+							<p style="color:#222;margin-top:6px">Generated: ${new Date().toLocaleString()}</p>
+							<table style="width:100%;margin-top:16px;border-collapse:collapse">
+								<thead>
+									<tr style="text-align:left;color:#111"><th style="padding:8px;border-bottom:1px solid rgba(0,0,0,0.06)">Customer</th><th style="padding:8px;border-bottom:1px solid rgba(0,0,0,0.06)">Meter</th><th style="padding:8px;border-bottom:1px solid rgba(0,0,0,0.06)">Amount</th></tr>
+								</thead>
+								<tbody>
+									<tr><td style="padding:8px">John Doe</td><td style="padding:8px">100234</td><td style="padding:8px">$24.50</td></tr>
+									<tr><td style="padding:8px">Mary Smith</td><td style="padding:8px">100235</td><td style="padding:8px">$18.90</td></tr>
+									<tr><td style="padding:8px">Ali Khan</td><td style="padding:8px">100236</td><td style="padding:8px">$31.20</td></tr>
+								</tbody>
+							</table>
+						`;
+				});
+	</script>
+</body>
+</html>
+

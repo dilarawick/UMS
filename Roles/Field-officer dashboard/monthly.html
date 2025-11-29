@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monthly Meter Readings</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <aside class="sidebar">
+            <div class="sidebar-bg">
+                <ul class="menu">
+                    <li class="nav-item"><a href="index.html">Customer Information</a></li>
+                    <li class="nav-item"><a href="track.html">Track Utility Meters</a></li>
+                    <li class="nav-item active"><a class="active" href="monthly.html">Monthly Meter Readings</a></li>
+                </ul>
+                <div class="sidebar-illustration"></div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <div class="profile-icon">
+                <img src="./Assets/fieldOfficer.png" alt="Profile">
+            </div>
+            <h2>Monthly Meter Readings</h2>
+           
+
+            <div class="info-box1">
+                <form class="service-form" id="monthly-form" novalidate>
+                    <div class="form-row">
+                        <select id="utility-type" name="utility-type">
+                            <option>Electricity</option>
+                            <option>Water</option>
+                        </select>
+                    </div>
+                    <div class="form-row">
+                        <label for="meter-id">Meter ID:</label>
+                        <input type="text" id="meter-id" name="meter-id">
+                    </div>
+                    <div class="form-row">
+                        <label for="current-reading">Current Reading:</label>
+                        <input type="text" id="current-reading" name="current-reading">
+                    </div>
+                    <div class="form-row">
+                        <label for="reading-date">Reading Date:</label>
+                        <input type="date" id="reading-date" name="reading-date">
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="main-btn1">CALCULATE</button>
+                        <button type="submit" class="main-btn1">SUBMIT</button>
+                    </div>
+                </form>
+            </div>
+    <script src="monthly.js"></script>
+        </main>
+    </div>
+</body>
+</html>

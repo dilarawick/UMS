@@ -1,0 +1,340 @@
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #e0e0e0;
+}
+.container {
+    display: flex;
+    height: 100vh;
+}
+.sidebar {
+    width: 300px;
+    background: none;
+    position: relative;
+    z-index: 2;
+}
+.sidebar-bg {
+     width: var(--sidebar-width);
+    height: 100vh;
+    background-image: url('./Assets/admin-cover.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    position: fixed;
+    left: 0;
+    top: 0;
+    padding: 120px 20px 20px;
+    box-shadow: 6px 0 20px rgba(0, 0, 0, 0.3);
+    z-index: 10;
+}
+.menu {
+    list-style: none;
+    padding: 40px 0 0 0;
+    margin: 0;
+}
+.menu li {
+    padding: 16px 32px;
+    margin-bottom: 8px;
+    font-size: 20px;
+    color: #1a2a36;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: transform .18s ease, box-shadow .18s ease, background .18s ease, color .18s ease;
+}
+.menu li a {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+}
+.menu li.active {
+    background: #fff;
+    color: #222;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.04);
+    font-weight: 500;
+}
+
+/* Hover and focus styles for menu items */
+.menu li:hover,
+.menu li:focus{
+    background: rgba(255,255,255,0.95);
+    box-shadow: 0 10px 18px rgba(0,0,0,.12);
+    transform: translateX(6px);
+    color: #04292f;
+    outline: none;
+}
+
+.menu li:focus-visible{
+    box-shadow: 0 10px 20px rgba(0,0,0,.18), 0 0 0 3px rgba(52,90,102,0.12);
+}
+.sidebar-illustration {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 320px;
+    background: url('https://img.icons8.com/color/480/renewable-energy.png') no-repeat center bottom;
+    background-size: contain;
+}
+.main-content {
+    flex: 1;
+    background: #d3d3d3;
+    padding: 40px 0 0 0;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.profile-icon {
+     position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 70px;
+    height: 70px;
+    border: none;
+    border-radius: 50%;
+    background-color: #fff;
+    cursor: pointer;
+    box-shadow: 2px 4px 8px rgba(0, 0, 0, 0.4);
+    padding: 0;
+    overflow: hidden;
+    transition: transform 0.2s ease;
+}
+
+.profile-icon:hover {
+    transform: scale(1.05);
+}
+
+
+.profile-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.main-content h2 {
+    margin-top: 32px;
+    font-size: 24px;
+    font-weight: 600;
+    color: #222;
+}
+.button-group {
+    display: flex;
+    gap: 32px;
+    margin: 32px 0 0 0;
+}
+.main-btn {
+    background: #34586b;
+    color: #fff;
+    font-size: 22px;
+    font-weight: 700;
+    border: none;
+    border-radius: 28px;
+    padding: 18px 48px;
+    box-shadow: 2px 4px 12px rgba(0,0,0,0.12);
+    cursor: pointer;
+    transition: background 0.2s, box-shadow 0.2s;
+}
+.main-btn:hover {
+    background: #2a4660;
+    box-shadow: 2px 8px 16px rgba(0,0,0,0.16);
+}
+
+.info-box {
+    margin-top: 32px;
+    width: 80%;
+    height: 400px;
+    background: #bcbcbc;
+    border-radius: 32px;
+    box-shadow: 2px 4px 16px rgba(0,0,0,0.10);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.info-box1 {
+    margin-top: 32px;
+    width: 80%;
+    height: 600px;
+    background: #bcbcbc;
+    border-radius: 32px;
+    box-shadow: 2px 4px 16px rgba(0,0,0,0.10);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.service-form {
+    width: 80%;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+.form-row {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+
+}
+.form-row label {
+    flex: 1;
+    font-size: 20px;
+    color: #222;
+    text-align: right;
+}
+.form-row input {
+    flex: 2;
+    padding: 16px;
+    font-size: 20px;
+    border: none;
+    border-radius: 8px;
+    background: #e0e0e0;
+    box-shadow: 1px 2px 8px rgba(0,0,0,0.08);
+    outline: none;
+}
+
+.form-row1 {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+}
+
+
+.form-row1 label {
+    flex: 1;
+    font-size: 20px;
+    color: #222;
+    text-align: right;
+}
+.form-row1 input {
+    flex: 2;
+    padding: 10px;
+    font-size: 20px;
+    border: none;
+    border-radius: 8px;
+    background: #e0e0e0;
+    box-shadow: 1px 2px 8px rgba(0,0,0,0.08);
+    outline: none;
+}
+
+/* Center actions (submit button) inside the form-row1 */
+.form-row1 .actions{
+    display:flex;
+    justify-content:center;
+    width:100%;
+}
+.form-row1 .actions .main-btn{
+    margin:0 auto;
+}
+
+
+/* Added nav-item hover and active styles */
+.nav-item:hover {
+    background-color: rgba(255, 255, 255, 0.5);
+}
+
+.nav-item.active {
+    background-color: #fff;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+    font-weight: 500;
+}
+
+/* Alert Message Styles */
+.alert {
+    margin-top: 20px;
+    padding: 15px 20px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 500;
+    width: 80%;
+    text-align: center;
+    animation: slideDown 0.3s ease;
+}
+
+.alert.success {
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+.alert.error {
+    background-color: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Table Styles */
+#customersTable {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+#customersTable thead {
+    background: #34586b;
+    color: white;
+}
+
+#customersTable th {
+    padding: 15px;
+    text-align: left;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+#customersTable td {
+    padding: 12px 15px;
+    border-bottom: 1px solid #ddd;
+    font-size: 15px;
+    color: #333;
+}
+
+#customersTable tbody tr:hover {
+    background-color: #f5f5f5;
+}
+
+#customersTable tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.action-btn {
+    padding: 6px 12px;
+    margin: 0 3px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    transition: all 0.2s;
+}
+
+.action-btn.edit {
+    background: #5a9fd4;
+    color: white;
+}
+
+.action-btn.edit:hover {
+    background: #4a8fc4;
+}
+
+.action-btn.delete {
+    background: #d9534f;
+    color: white;
+}
+
+.action-btn.delete:hover {
+    background: #c9302c;
+}

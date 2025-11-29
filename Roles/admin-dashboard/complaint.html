@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complaints Handling</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <aside class="sidebar">
+            <div class="sidebar-bg">
+                <ul class="menu">
+                    <li class="nav-item"><a href="index.html">Customer Management</a></li>
+                    <li class="nav-item"><a href="new-service.html">New Service Connections</a></li>
+                    <li class="nav-item"><a href="tariff.html">Tariff Management</a></li>
+                    <li class="nav-item active"><a href="complaint.html">Complaint Management</a></li>
+                    <li class="nav-item"><a href="reports.html">Reports</a></li>
+                </ul>
+                <div class="sidebar-illustration"></div>
+            </div>
+        </aside>
+        <main class="main-content">
+            <div class="profile-icon">
+                <img src="./Assets/admin.png" alt="Profile">
+            </div>
+            <h2>Complaints Handling</h2>
+            <div class="info-box1">
+                <form class="service-form" id="complaint-form" novalidate>
+                    <div class="form-row1">
+                        <label for="complaint-id">Complaint ID :</label>
+                        <input type="text" id="complaint-id" name="complaint-id">
+                    </div>
+                    <div class="form-row1">
+                        <label for="customer-id">Customer ID:</label>
+                        <input type="text" id="customer-id" name="customer-id">
+                    </div>
+                    <div class="form-row1">
+                        <label for="status">Status:</label>
+                        <input type="text" id="status" name="status">
+                    </div>
+                    <div class="form-row1">
+                        <label for="subject">Subject:</label>
+                        <input type="text" id="subject" name="subject">
+                    </div>
+                    <div class="form-row1">
+                        <label for="message">Message:</label>
+                        <input type="text" id="message" name="message">
+                    </div>
+                    <div class="form-row1">
+                        <div></div>
+                        <div class="actions">
+                            <button class="main-btn" type="submit">Submit</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <script src="complaint.js"></script>
+        </main>
+    </div>
+</body>
+</html>
