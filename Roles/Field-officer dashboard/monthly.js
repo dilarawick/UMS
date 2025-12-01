@@ -1,43 +1,74 @@
-// monthly.js
-// Validate that Meter ID is entered. Alert the user if it's empty when attempting to CALCULATE or SUBMIT.
-
 document.addEventListener('DOMContentLoaded', function () {
-  const form = document.getElementById('monthly-form');
-  if (!form) return;
+    const form = document.getElementById('monthly-form');
+    if (!form) return;
 
-  const meterInput = form.querySelector('#meter-id');
-  const calculateBtn = form.querySelector('button[type="button"].main-btn1');
+    const meterInput = form.querySelector('#meter-id');
+    const calculateBtn = form.querySelector('button[type="button"].main-btn1');
+    const readingInput = form.querySelector('#current-reading');
+    const readingDateInput = form.querySelector('#reading-date');
+    const utilityTypeSelect = form.querySelector('#utility-type');
 
-  function checkMeterId() {
-    const val = (meterInput?.value || '').trim();
-    if (!val) {
-      alert('Please enter the Meter ID before continuing.');
-      meterInput?.focus();
-      return false;
+    function checkRequiredFields() {
+        const meterId = (meterInput?.value || '').trim();
+        const currentReading = (readingInput?.value || '').trim();
+        const readingDate = (readingDateInput?.value || '').trim();
+
+        if (!meterId || !currentReading || !readingDate) {
+            alert('Please enter the Meter ID, Current Reading, and Reading Date.');
+            if (!meterId) meterInput?.focus();
+            return false;
+        }
+        return true;
     }
-    return true;
-  }
 
-  // Intercept calculate action
-  if (calculateBtn) {
-    calculateBtn.addEventListener('click', function (e) {
-      if (!checkMeterId()) {
-        // Prevent calculation when meter id is missing
-        return;
-      }
-      // Placeholder: perform calculation if needed
-      alert('Meter ID provided. Proceeding with calculation (placeholder).');
+    if (calculateBtn) {
+        calculateBtn.addEventListener('click', function (e) {
+            if (checkRequiredFields()) {
+                alert('Fields provided. Calculation will be performed by the system upon SUBMIT.');
+            }
+        });
+    }
+
+    form.addEventListener('submit', function (e) {
+        e.preventDefault(); 
+
+        if (!checkRequiredFields()) {
+            return;
+        }
+        
+        const formData = new URLSearchParams();
+        formData.append('utility-type', utilityTypeSelect.value);
+        formData.append('meter-id', meterInput.value.trim());
+        formData.append('current-reading', readingInput.value.trim());
+        formData.append('reading-date', readingDateInput.value);
+
+        fetch("http://localhost/UMS/backend/Field-officer/submit_reading.php", {
+            method: 'POST',
+            body: formData 
+        })
+        .then(response => {
+            if (!response.ok) {
+                return response.json().then(error => { throw new Error(error.message || `Server error: ${response.status}`); });
+            }
+            return response.json();
+        })
+        .then(data => {
+            console.log("Submission Response:", data);
+            
+            let message = data.message;
+            if (data.units_used !== undefined && data.units_used !== null) {
+                message += ` Units Used: ${data.units_used}`;
+            }
+
+            alert(message);
+            
+            if (data.success) {
+                form.reset();
+            }
+        })
+        .catch(error => {
+            console.error("Error submitting reading:", error);
+            alert("An error occurred during submission: " + error.message);
+        });
     });
-  }
-
-  // Intercept form submit
-  form.addEventListener('submit', function (e) {
-    if (!checkMeterId()) {
-      e.preventDefault();
-      return;
-    }
-    // If meter id present, allow submit to proceed (or you can handle submit via JS here)
-    // Optional: show a confirmation
-    // if(!confirm('Submit reading for meter ID ' + meterInput.value.trim() + '?')) e.preventDefault();
-  });
 });

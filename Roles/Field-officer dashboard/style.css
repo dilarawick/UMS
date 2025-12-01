@@ -267,3 +267,36 @@ body {
 }
 
 .main-btn1 { display: inline-block; }
+
+/* Customer Table Styling */
+.customer-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    font-family: Arial, sans-serif;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.customer-table th, .customer-table td {
+    padding: 12px 15px;
+    text-align: left;
+}
+
+.customer-table th {
+    background-color: #007bff; 
+    color: white;
+    font-weight: bold;
+}
+
+.customer-table tr:nth-child(even) {
+    background-color: #f2f2f2; 
+}
+
+.customer-table tr:hover {
+    background-color: #e0f0ff; 
+    cursor: pointer;
+}
+
+.info-box1 {
+    overflow-x: auto; 
+}
